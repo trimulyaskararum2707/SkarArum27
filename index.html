@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Mas Diky — Portal Pesanan Karyawan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo" aria-hidden="true">MD</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Warung Mas Diky</h1>
+            <span class="portal-badge">Portal Karyawan</span>
+          </div>
+          <p class="brand-subtitle">
+            <span id="connectionDot" class="status-dot online"></span>
+            <span id="connectionText">Terhubung ke Server</span>
+            <span class="sep">•</span>
+            <span id="liveClock">--:--:--</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="staff-picker" title="Pilih karyawan yang sedang bertugas">
+          <label for="staffSelect">Petugas:</label>
+          <select id="staffSelect">
+            <option value="Rina (Kasir)">Rina (Kasir)</option>
+            <option value="Dika (Dapur)">Dika (Dapur)</option>
+            <option value="Bima (Dapur)">Bima (Dapur)</option>
+            <option value="Mas Diky (Owner)">Mas Diky (Owner)</option>
+            <option value="custom">+ Nama Lain...</option>
+          </select>
+        </div>
+
+        <button id="soundToggleBtn" class="btn btn-ghost" type="button" title="Aktifkan/Matikan suara notifikasi pesanan masuk">
+          <span id="soundIcon">🔔</span>
+          <span id="soundLabel">Suara Aktif</span>
+        </button>
+
+        <button id="webhookInfoBtn" class="btn btn-ghost" type="button">
+          <span>🔌</span>
+          <span>Integrasi Aplikasi</span>
+        </button>
+
+        <button id="simulateOrderBtn" class="btn btn-primary" type="button">
+          <span>+</span>
+          <span>Simulasi Pesanan Masuk</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid" aria-label="Ringkasan status pesanan">
+      <button class="stat-card stat-masuk" data-tab-jump="masuk" type="button">
+        <div class="stat-header">
+          <span class="stat-label">Pesanan Masuk</span>
+          <span class="stat-pill">Perlu Konfirmasi</span>
+        </div>
+        <div class="stat-value" id="countMasuk">0</div>
+        <p class="stat-desc">Pesanan baru dari aplikasi lain menunggu konfirmasi</p>
+      </button>
+
+      <button class="stat-card stat-menyiapkan" data-tab-jump="menyiapkan" type="button">
+        <div class="stat-header">
+          <span class="stat-label">Menyiapkan Pesanan</span>
+          <span class="stat-pill">Sedang Dibuat</span>
+        </div>
+        <div class="stat-value" id="countMenyiapkan">0</div>
+        <p class="stat-desc">Pesanan sedang dimasak / dikemas di dapur</p>
+      </button>
+
+      <button class="stat-card stat-siap" data-tab-jump="siap" type="button">
+        <div class="stat-header">
+          <span class="stat-label">Pesanan Siap Diambil</span>
+          <span class="stat-pill">Selesai Dibuat</span>
+        </div>
+        <div class="stat-value" id="countSiap">0</div>
+        <p class="stat-desc">Menunggu kurir atau pelanggan mengambil pesanan</p>
+      </button>
+
+      <button class="stat-card stat-dibatalkan" data-tab-jump="dibatalkan" type="button">
+        <div class="stat-header">
+          <span class="stat-label">Pesanan Dibatalkan</span>
+          <span class="stat-pill">Dengan Alasan</span>
+        </div>
+        <div class="stat-value" id="countDibatalkan">0</div>
+        <p class="stat-desc">Pesanan batal beserta catatan alasan pembatalan</p>
+      </button>
+
+      <button class="stat-card stat-selesai" data-tab-jump="selesai" type="button">
+        <div class="stat-header">
+          <span class="stat-label">Pencatatan Selesai</span>
+          <span class="stat-pill">Rekap &amp; Omzet</span>
+        </div>
+        <div class="stat-value" id="countSelesai">0</div>
+        <p class="stat-desc">Total omzet: <strong id="sumSelesai">Rp 0</strong></p>
+      </button>
+    </section>
+
+    <!-- Toolbar: Tabs & Search -->
+    <section class="toolbar" aria-label="Filter dan pencarian pesanan">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="aktif" role="tab" aria-selected="true">
+          Semua Aktif <span class="tab-count" id="tabCountAktif">0</span>
+        </button>
+        <button class="tab-btn" data-tab="masuk" role="tab" aria-selected="false">
+          Pesanan Masuk <span class="tab-count urgent" id="tabCountMasuk">0</span>
+        </button>
+        <button class="tab-btn" data-tab="menyiapkan" role="tab" aria-selected="false">
+          Sedang Dibuat <span class="tab-count" id="tabCountMenyiapkan">0</span>
+        </button>
+        <button class="tab-btn" data-tab="siap" role="tab" aria-selected="false">
+          Siap Diambil <span class="tab-count" id="tabCountSiap">0</span>
+        </button>
+        <button class="tab-btn" data-tab="dibatalkan" role="tab" aria-selected="false">
+          Dibatalkan <span class="tab-count" id="tabCountDibatalkan">0</span>
+        </button>
+        <button class="tab-btn" data-tab="selesai" role="tab" aria-selected="false">
+          📒 Pencatatan Selesai <span class="tab-count" id="tabCountSelesai">0</span>
+        </button>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari kode (#MD-...), nama pemesan, atau menu..."
+            autocomplete="off"
+          >
+        </div>
+
+        <select id="sourceFilter" aria-label="Filter asal aplikasi">
+          <option value="all">Semua Aplikasi</option>
+          <option value="GoFood">GoFood</option>
+          <option value="GrabFood">GrabFood</option>
+          <option value="ShopeeFood">ShopeeFood</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Aplikasi Lain">Aplikasi Lain</option>
+        </select>
+
+        <button id="resetDemoBtn" class="btn btn-subtle" type="button" title="Muat ulang data contoh awal">
+          ↻ Reset Demo
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Orders List -->
+    <main class="orders-section">
+      <!-- Dedicated Completed Orders Log Panel -->
+      <section id="completedLogPanel" class="completed-log-panel hidden" aria-label="Pencatatan pesanan yang telah selesai">
+        <div class="log-panel-head">
+          <div>
+            <h2>📒 Pencatatan Pesanan Selesai</h2>
+            <p class="log-panel-sub">Rekap otomatis seluruh pesanan yang telah selesai dibuat &amp; diambil di Warung Mas Diky.</p>
+          </div>
+          <div class="log-panel-controls">
+            <select id="completedDateMode" aria-label="Filter rentang tanggal pencatatan">
+              <option value="all">Semua Tanggal</option>
+              <option value="today">Hari Ini</option>
+              <option value="custom">Pilih Tanggal...</option>
+            </select>
+            <input type="date" id="completedDateInput" class="hidden" aria-label="Pilih tanggal pencatatan">
+            <button id="exportCsvBtn" class="btn btn-green btn-sm" type="button">⬇ Unduh CSV</button>
+            <button id="printLogBtn" class="btn btn-ghost btn-sm" type="button">🖨 Cetak</button>
+          </div>
+        </div>
+
+        <div class="log-summary-strip">
+          <div class="log-kpi">
+            <span>Total Transaksi Selesai</span>
+            <strong id="logTotalOrders">0 pesanan</strong>
+          </div>
+          <div class="log-kpi">
+            <span>Total Omzet Tercatat</span>
+            <strong id="logTotalRevenue" class="kpi-money">Rp 0</strong>
+          </div>
+          <div class="log-kpi">
+            <span>Rata-rata Durasi Proses</span>
+            <strong id="logAvgDuration">-</strong>
+          </div>
+          <div class="log-kpi">
+            <span>Asal Aplikasi</span>
+            <strong id="logSourceBreakdown">-</strong>
+          </div>
+        </div>
+
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Kode &amp; Waktu</th>
+                <th>Aplikasi</th>
+                <th>Pemesan &amp; Pengambil</th>
+                <th>Menu Pesanan</th>
+                <th>Total</th>
+                <th>Petugas &amp; Catatan</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="completedTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="ordersGrid" class="orders-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🍽️</div>
+        <h3 id="emptyTitle">Belum ada pesanan di kategori ini</h3>
+        <p id="emptyDesc">Pesanan masuk baru dari aplikasi lain akan langsung tampil di sini.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modal: Batalkan Pesanan (Wajib Kolom Alasan) -->
+  <div id="cancelModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow danger">Pembatalan Pesanan</span>
+          <h2 id="cancelModalTitle">Batalkan Pesanan <span id="cancelOrderCode"></span></h2>
+        </div>
+        <button class="modal-close" data-close-modal="cancelModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="cancelForm">
+        <div class="modal-body">
+          <div class="cancel-order-summary">
+            <div><strong>Pemesan:</strong> <span id="cancelCustomerName"></span></div>
+            <div><strong>Sumber:</strong> <span id="cancelOrderSource"></span></div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Alasan Cepat (opsional):</label>
+            <div class="quick-reasons" id="quickReasons">
+              <button type="button" class="reason-chip" data-reason="Pemesan membatalkan pesanan lewat chat/telepon.">Pemesan batal lewat chat/telepon</button>
+              <button type="button" class="reason-chip" data-reason="Stok bahan / menu sedang habis di warung.">Stok menu habis</button>
+              <button type="button" class="reason-chip" data-reason="Driver tidak kunjung datang mengambil pesanan.">Driver tidak kunjung datang</button>
+              <button type="button" class="reason-chip" data-reason="Pemesan salah input alamat atau menu pesanan.">Salah alamat / salah menu</button>
+              <button type="button" class="reason-chip" data-reason="Pesanan masuk ganda (duplikat dari aplikasi).">Pesanan duplikat</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cancelReasonInput">
+              Kolom Alasan Pembatalan <span class="required-mark">*</span>
+            </label>
+            <textarea
+              id="cancelReasonInput"
+              rows="4"
+              placeholder="Tuliskan alasan mengapa pesanan ini dibatalkan (contoh: Pemesan menelepon warung untuk membatalkan karena pindah lokasi)..."
+              required
+            ></textarea>
+            <p id="cancelReasonError" class="field-error hidden">Alasan pembatalan wajib diisi minimal 3 karakter.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="cancelModal">Kembali</button>
+          <button type="submit" class="btn btn-danger" id="confirmCancelBtn">Simpan &amp; Batalkan Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Simulasi Pesanan Masuk dari Aplikasi Lain -->
+  <div id="simulateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="simulateModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Pesanan Masuk</span>
+          <h2 id="simulateModalTitle">Terima / Simulasi Pesanan dari Aplikasi Lain</h2>
+        </div>
+        <button class="modal-close" data-close-modal="simulateModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="simulateForm">
+        <div class="modal-body">
+          <div class="quick-fill-banner">
+            <span>Ingin langsung mencoba alur? Klik tombol untuk kirim pesanan contoh otomatis:</span>
+            <button type="button" id="quickRandomOrderBtn" class="btn btn-secondary btn-sm">⚡ Kirim 1 Pesanan Acak</button>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="simSource">Asal Aplikasi <span class="required-mark">*</span></label>
+              <select id="simSource" required>
+                <option value="GoFood">GoFood</option>
+                <option value="GrabFood">GrabFood</option>
+                <option value="ShopeeFood">ShopeeFood</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Aplikasi Lain">Aplikasi Lain</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="simOrderType">Tipe Pesanan</label>
+              <select id="simOrderType">
+                <option value="Delivery">Delivery (Kurir)</option>
+                <option value="Ambil Sendiri">Ambil Sendiri</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="simCustomerName">Nama Pemesan <span class="required-mark">*</span></label>
+              <input type="text" id="simCustomerName" placeholder="Contoh: Bagas Pratama" required>
+            </div>
+
+            <div class="form-group">
+              <label for="simCustomerPhone">No. HP / WhatsApp</label>
+              <input type="text" id="simCustomerPhone" placeholder="Contoh: 0812-9000-1234">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="items-header-row">
+              <label>Daftar Menu Pesanan <span class="required-mark">*</span></label>
+              <button type="button" id="addSimItemBtn" class="btn btn-subtle btn-sm">+ Tambah Baris Menu</button>
+            </div>
+            <div id="simItemsContainer" class="sim-items-list"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="simNotes">Catatan Tambahan Pemesan</label>
+            <input type="text" id="simNotes" placeholder="Contoh: Sambal dipisah, minta sendok plastik">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="simulateModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Kirim ke Pesanan Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Info Integrasi Webhook / API -->
+  <div id="webhookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="webhookModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Integrasi Sistem</span>
+          <h2 id="webhookModalTitle">Hubungkan Pesanan dari Aplikasi Lain</h2>
+        </div>
+        <button class="modal-close" data-close-modal="webhookModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="info-text">
+          Aplikasi kasir, website pemesanan, atau bot WhatsApp dapat mengirim pesanan baru langsung ke portal karyawan
+          <strong>Warung Mas Diky</strong> melalui endpoint HTTP berikut:
+        </p>
+
+        <div class="code-block-box">
+          <div class="code-label">Endpoint Webhook (POST)</div>
+          <code id="webhookEndpointUrl">http://localhost:3000/api/orders</code>
+        </div>
+
+        <div class="code-block-box">
+          <div class="code-label">Contoh Payload JSON</div>
+          <pre id="webhookPayloadSample">{
+  "source": "GoFood",
+  "customerName": "Rudi Hartono",
+  "customerPhone": "0812-3456-7890",
+  "orderType": "Delivery",
+  "notes": "Sambal dipisah",
+  "items": [
+    {
+      "name": "Nasi Goreng Spesial Mas Diky",
+      "qty": 2,
+      "price": 22000,
+      "note": "Pedas sedang"
+    },
+    {
+      "name": "Es Teh Manis",
+      "qty": 2,
+      "price": 5000,
+      "note": ""
+    }
+  ]
+}</pre>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="copyPayloadBtn" class="btn btn-secondary">Salin Contoh JSON</button>
+        <button type="button" class="btn btn-primary" data-close-modal="webhookModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Catat Pesanan Selesai -->
+  <div id="completeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completeModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" style="color: var(--siap-text);">Pencatatan Selesai</span>
+          <h2 id="completeModalTitle">Catat Pesanan Selesai <span id="completeOrderCode"></span></h2>
+        </div>
+        <button class="modal-close" data-close-modal="completeModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="completeForm">
+        <div class="modal-body">
+          <div class="cancel-order-summary">
+            <div><strong>Pemesan:</strong> <span id="completeCustomerName"></span></div>
+            <div><strong>Aplikasi:</strong> <span id="completeOrderSource"></span></div>
+            <div><strong>Total:</strong> <span id="completeOrderTotal"></span></div>
+          </div>
+
+          <div class="form-group">
+            <label for="receivedByInput">Diambil / Diterima Oleh</label>
+            <input
+              type="text"
+              id="receivedByInput"
+              placeholder="Contoh: Driver GoFood / Pemesan langsung"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Catatan Cepat (opsional):</label>
+            <div class="quick-reasons" id="quickCompletionNotes">
+              <button type="button" class="reason-chip completion-chip" data-note="Diambil oleh driver aplikasi, pesanan lengkap.">Diambil driver, lengkap</button>
+              <button type="button" class="reason-chip completion-chip" data-note="Diambil langsung oleh pemesan di warung.">Diambil langsung pemesan</button>
+              <button type="button" class="reason-chip completion-chip" data-note="Pembayaran lunas Tunai.">Lunas Tunai</button>
+              <button type="button" class="reason-chip completion-chip" data-note="Pembayaran lunas QRIS / Non-Tunai.">Lunas QRIS / Non-Tunai</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="completionNoteInput">Catatan Pencatatan Selesai (opsional)</label>
+            <textarea
+              id="completionNoteInput"
+              rows="3"
+              placeholder="Tambahkan catatan pembukuan atau serah-terima pesanan jika diperlukan..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="completeModal">Batal</button>
+          <button type="submit" class="btn btn-green" id="confirmCompleteBtn">✓ Simpan ke Pencatatan Selesai</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Input Nama Karyawan Kustom -->
+  <div id="staffModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Petugas Aktif</span>
+          <h2 id="staffModalTitle">Masukkan Nama Karyawan</h2>
+        </div>
+        <button class="modal-close" data-close-modal="staffModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="staffForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="customStaffInput">Nama &amp; Bagian <span class="required-mark">*</span></label>
+            <input type="text" id="customStaffInput" placeholder="Contoh: Sari (Kasir)" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="staffModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Petugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

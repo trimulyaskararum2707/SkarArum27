@@ -1,0 +1,16 @@
+{
+  "name": "warung-mas-diky-orders",
+  "version": "1.0.0",
+  "description": "Website manajemen pesanan masuk karyawan untuk Warung Mas Diky",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "warung",
+    "pesanan",
+    "karyawan",
+    "mas-diky"
+  ],
+  "license": "MIT"
+}

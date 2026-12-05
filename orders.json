@@ -1,0 +1,240 @@
+[
+  {
+    "id": "MD-1045",
+    "source": "GoFood",
+    "customerName": "Budi Santoso",
+    "customerPhone": "0812-3456-7890",
+    "orderType": "Delivery",
+    "items": [
+      {
+        "name": "Ayam Geprek Sambal Bawang",
+        "qty": 2,
+        "price": 18000,
+        "note": "Level pedas sedang"
+      },
+      {
+        "name": "Es Teh Manis",
+        "qty": 2,
+        "price": 5000,
+        "note": "Es batu terpisah"
+      }
+    ],
+    "total": 46000,
+    "notes": "Tolong kasih sendok plastik 2 ya mas",
+    "status": "masuk",
+    "createdAt": "2026-12-05T14:06:19.593Z",
+    "updatedAt": "2026-12-05T14:06:19.593Z",
+    "confirmedAt": null,
+    "readyAt": null,
+    "completedAt": null,
+    "cancelledAt": null,
+    "cancelReason": "",
+    "completionNote": "",
+    "receivedBy": "",
+    "handledBy": ""
+  },
+  {
+    "id": "MD-1044",
+    "source": "ShopeeFood",
+    "customerName": "Siti Rahmawati",
+    "customerPhone": "0856-9988-1122",
+    "orderType": "Delivery",
+    "items": [
+      {
+        "name": "Nasi Goreng Spesial Mas Diky",
+        "qty": 1,
+        "price": 22000,
+        "note": "Tanpa acar"
+      },
+      {
+        "name": "Telur Dadar Krispi",
+        "qty": 1,
+        "price": 6000,
+        "note": ""
+      }
+    ],
+    "total": 28000,
+    "notes": "",
+    "status": "masuk",
+    "createdAt": "2026-12-05T14:04:19.593Z",
+    "updatedAt": "2026-12-05T14:04:19.593Z",
+    "confirmedAt": null,
+    "readyAt": null,
+    "completedAt": null,
+    "cancelledAt": null,
+    "cancelReason": "",
+    "handledBy": ""
+  },
+  {
+    "id": "MD-1043",
+    "source": "GrabFood",
+    "customerName": "Andi Wijaya",
+    "customerPhone": "0813-7744-5566",
+    "orderType": "Delivery",
+    "items": [
+      {
+        "name": "Soto Ayam Lamongan",
+        "qty": 2,
+        "price": 17000,
+        "note": "Banyakin koya"
+      },
+      {
+        "name": "Nasi Putih",
+        "qty": 2,
+        "price": 5000,
+        "note": ""
+      },
+      {
+        "name": "Es Jeruk Segar",
+        "qty": 1,
+        "price": 7000,
+        "note": ""
+      }
+    ],
+    "total": 51000,
+    "notes": "Kuah dipisah ya",
+    "status": "menyiapkan",
+    "createdAt": "2026-12-05T13:57:19.593Z",
+    "updatedAt": "2026-12-05T14:00:19.593Z",
+    "confirmedAt": "2026-12-05T14:00:19.593Z",
+    "readyAt": null,
+    "completedAt": null,
+    "cancelledAt": null,
+    "cancelReason": "",
+    "handledBy": "Rina (Kasir)"
+  },
+  {
+    "id": "MD-1042",
+    "source": "WhatsApp",
+    "customerName": "Pak Hendra",
+    "customerPhone": "0819-2233-4455",
+    "orderType": "Ambil Sendiri",
+    "items": [
+      {
+        "name": "Mie Goreng Jawa",
+        "qty": 3,
+        "price": 18000,
+        "note": "1 tidak pedas untuk anak"
+      },
+      {
+        "name": "Teh Hangat",
+        "qty": 2,
+        "price": 4000,
+        "note": ""
+      }
+    ],
+    "total": 62000,
+    "notes": "Diambil jam 22.00 oleh Pak Hendra sendiri",
+    "status": "siap",
+    "createdAt": "2026-12-05T13:49:19.593Z",
+    "updatedAt": "2026-12-05T14:05:19.593Z",
+    "confirmedAt": "2026-12-05T13:52:19.593Z",
+    "readyAt": "2026-12-05T14:05:19.593Z",
+    "completedAt": null,
+    "cancelledAt": null,
+    "cancelReason": "",
+    "handledBy": "Dika (Dapur)"
+  },
+  {
+    "id": "MD-1041",
+    "source": "GrabFood",
+    "customerName": "Dewi Lestari",
+    "customerPhone": "0878-1100-3344",
+    "orderType": "Delivery",
+    "items": [
+      {
+        "name": "Lele Penyet Sambal Terasi",
+        "qty": 1,
+        "price": 16000,
+        "note": ""
+      },
+      {
+        "name": "Es Teh Tawar",
+        "qty": 1,
+        "price": 4000,
+        "note": ""
+      }
+    ],
+    "total": 20000,
+    "notes": "",
+    "status": "dibatalkan",
+    "createdAt": "2026-12-05T13:36:19.593Z",
+    "updatedAt": "2026-12-05T13:43:19.593Z",
+    "confirmedAt": "2026-12-05T13:38:19.593Z",
+    "readyAt": null,
+    "completedAt": null,
+    "cancelledAt": "2026-12-05T13:43:19.593Z",
+    "cancelReason": "Pemesan menghubungi lewat chat bahwa salah alamat pengantaran dan minta dibatalkan.",
+    "completionNote": "",
+    "receivedBy": "",
+    "handledBy": "Rina (Kasir)"
+  },
+  {
+    "id": "MD-1040",
+    "source": "GoFood",
+    "customerName": "Taufik Hidayat",
+    "customerPhone": "0812-6677-8899",
+    "orderType": "Delivery",
+    "items": [
+      {
+        "name": "Nasi Goreng Spesial Mas Diky",
+        "qty": 2,
+        "price": 22000,
+        "note": "Pedas sedang"
+      },
+      {
+        "name": "Es Jeruk Segar",
+        "qty": 2,
+        "price": 7000,
+        "note": ""
+      }
+    ],
+    "total": 58000,
+    "notes": "",
+    "status": "selesai",
+    "createdAt": "2026-12-05T13:10:19.593Z",
+    "updatedAt": "2026-12-05T13:30:19.593Z",
+    "confirmedAt": "2026-12-05T13:13:19.593Z",
+    "readyAt": "2026-12-05T13:25:19.593Z",
+    "completedAt": "2026-12-05T13:30:19.593Z",
+    "cancelledAt": null,
+    "cancelReason": "",
+    "completionNote": "Diambil oleh driver GoFood, pembayaran non-tunai.",
+    "receivedBy": "Driver GoFood (Ahmad)",
+    "handledBy": "Dika (Dapur)"
+  },
+  {
+    "id": "MD-1039",
+    "source": "WhatsApp",
+    "customerName": "Mbak Maya",
+    "customerPhone": "0858-1122-3344",
+    "orderType": "Ambil Sendiri",
+    "items": [
+      {
+        "name": "Ayam Geprek Sambal Bawang",
+        "qty": 3,
+        "price": 18000,
+        "note": "1 tanpa sambal"
+      },
+      {
+        "name": "Es Teh Manis",
+        "qty": 3,
+        "price": 5000,
+        "note": ""
+      }
+    ],
+    "total": 69000,
+    "notes": "Diambil langsung ke warung",
+    "status": "selesai",
+    "createdAt": "2026-12-05T12:33:19.593Z",
+    "updatedAt": "2026-12-05T12:58:19.593Z",
+    "confirmedAt": "2026-12-05T12:36:19.593Z",
+    "readyAt": "2026-12-05T12:52:19.593Z",
+    "completedAt": "2026-12-05T12:58:19.593Z",
+    "cancelledAt": null,
+    "cancelReason": "",
+    "completionNote": "Sudah diambil langsung & lunas QRIS.",
+    "receivedBy": "Mbak Maya (Pemesan)",
+    "handledBy": "Rina (Kasir)"
+  }
+]
